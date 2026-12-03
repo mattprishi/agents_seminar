@@ -3,6 +3,7 @@ from agents import Agent, Session
 from agents.items import TResponseInputItem
 from agents.run import DEFAULT_MAX_TURNS
 
+from travel_agent.patterns.plan_and_execute import PlanAndExecuteAgent
 from travel_agent.patterns.reflection import ReflectionAgent
 
 
@@ -19,7 +20,7 @@ async def run_agent(
         tracing_disabled=tracing_disabled,
         group_id=session.session_id,
     )
-    if isinstance(agent, ReflectionAgent):
+    if isinstance(agent, (ReflectionAgent, PlanAndExecuteAgent)):
         user_item: TResponseInputItem = {"role": "user", "content": message}
         items = [*await session.get_items(), user_item]
         with agents.trace(
